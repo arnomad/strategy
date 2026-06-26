@@ -1,0 +1,74 @@
+/* strategy.css — Geist Sans reading style for pandoc-generated HTML.
+   Usage:
+     pandoc strategy.md -o strategy.html -s --toc \
+       --metadata title="Strategy" \
+       -c strategy.css --embed-resources
+   (Font still loads from Google Fonts; needs network once.) */
+
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg:#faf8f4; --surface:#fff; --ink:#1a1814; --muted:#6b655c; --faint:#938c80;
+  --line:#e8e3da; --accent:#1f7a5c; --accent-soft:#e7f3ee; --code-bg:#f3f0ea;
+  --shadow:0 1px 2px rgba(26,24,20,.04),0 8px 30px rgba(26,24,20,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16140f; --surface:#1e1b15; --ink:#ece7dd; --muted:#a59d8f; --faint:#7b7466;
+    --line:#322e26; --accent:#4fc79a; --accent-soft:#16332a; --code-bg:#272319;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 30px rgba(0,0,0,.35);
+  }
+}
+
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0 auto; max-width:46rem; padding:4.5rem 1.5rem 8rem;
+  background:var(--bg); color:var(--ink);
+  font-family:"Geist",system-ui,-apple-system,sans-serif;
+  font-size:18px; line-height:1.72; font-weight:400;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+
+h1{ font-size:clamp(2.1rem,6vw,3rem); line-height:1.08; font-weight:600;
+    letter-spacing:-.025em; margin:0 0 1.5rem; }
+h2{ font-size:1.5rem; font-weight:600; letter-spacing:-.02em; line-height:1.25;
+    margin:4rem 0 1.25rem; padding-top:2.25rem; border-top:1px solid var(--line); }
+h3{ font-size:1.12rem; font-weight:600; letter-spacing:-.01em; margin:2.25rem 0 .6rem; }
+
+p{ margin:1rem 0; }
+strong{ font-weight:600; }
+em{ color:var(--muted); }
+a{ color:var(--accent); text-decoration:none;
+   border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent); }
+a:hover{ border-bottom-color:var(--accent); }
+
+ul,ol{ margin:1rem 0; padding-left:1.4rem; }
+li{ margin:.5rem 0; padding-left:.25rem; }
+li::marker{ color:var(--faint); }
+ol li::marker{ color:var(--accent); font-family:"Geist Mono",monospace; font-size:.9em; }
+
+code{ font-family:"Geist Mono",monospace; font-size:.86em; background:var(--code-bg);
+      padding:.12em .42em; border-radius:5px; color:var(--ink); }
+pre{ background:var(--code-bg); padding:1rem 1.2rem; border-radius:10px;
+     overflow-x:auto; border:1px solid var(--line); }
+pre code{ background:none; padding:0; }
+
+blockquote{ margin:1.5rem 0; padding:.9rem 1.4rem; border-left:3px solid var(--accent);
+  background:var(--accent-soft); border-radius:0 8px 8px 0; font-style:italic; }
+blockquote p{ margin:.3rem 0; }
+
+hr{ border:none; border-top:1px solid var(--line); margin:3rem 0; }
+
+table{ width:100%; border-collapse:collapse; font-size:.92rem; margin:1.5rem 0;
+  background:var(--surface); border-radius:10px; overflow:hidden; box-shadow:var(--shadow); }
+th,td{ text-align:left; padding:.7rem .9rem; border-bottom:1px solid var(--line); vertical-align:top; }
+th{ font-weight:600; font-size:.76rem; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); background:color-mix(in srgb,var(--accent-soft) 60%,var(--surface)); }
+tbody tr:last-child td{ border-bottom:none; }
+tbody tr:hover td{ background:color-mix(in srgb,var(--accent-soft) 40%,transparent); }
+
+/* pandoc TOC */
+#TOC{ background:var(--surface); border:1px solid var(--line); border-radius:10px;
+      padding:1rem 1.4rem; margin:2rem 0; font-size:.92rem; box-shadow:var(--shadow); }
+#TOC a{ border:none; color:var(--muted); }
+#TOC a:hover{ color:var(--accent); }
